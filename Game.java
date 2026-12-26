@@ -71,6 +71,12 @@ public class Game {
         NAMES.put(Blocks.GLASS, "Стекло");
         NAMES.put(Blocks.TUFF, "Туф");
         NAMES.put(Blocks.TERRACOTTA, "Терракота");
+        NAMES.put(Blocks.WHITE_TERRACOTTA, "Белая терракота");
+        NAMES.put(Blocks.ORANGE_TERRACOTTA, "Оранжевая терракота");
+        NAMES.put(Blocks.YELLOW_TERRACOTTA, "Жёлтая терракота");
+        NAMES.put(Blocks.RED_TERRACOTTA, "Красная терракота");
+        NAMES.put(Blocks.BROWN_TERRACOTTA, "Коричневая терракота");
+        NAMES.put(Blocks.LIGHT_GRAY_TERRACOTTA, "Светло-серая терракота");
     }
 
     private static final Map<UUID, Member> members = new LinkedHashMap<>();
@@ -98,6 +104,7 @@ public class Game {
             giveStick(p);
         }
         round = 0;
+        letter = 0;
         next(Phase.COUNTDOWN, 200);
     }
 
@@ -152,7 +159,8 @@ public class Game {
     private static void nextRound() {
         round++;
         say("§7Раунд " + round + " из " + settings.rounds());
-        choices = lettersNearby();
+        choices = new ArrayList<>(lettersNearby());
+        if (choices.size() > 1) choices.remove(Character.valueOf(letter));
         next(Phase.SPIN, 40);
     }
 
@@ -164,7 +172,7 @@ public class Game {
             ServerLevel world = (ServerLevel) p.level();
             BlockPos c = p.blockPosition();
             Set<Character> found = new HashSet<>();
-            for (BlockPos pos : BlockPos.betweenClosed(c.offset(-16, -6, -16), c.offset(16, 6, 16))) {
+            for (BlockPos pos : BlockPos.betweenClosed(c.offset(-24, -8, -24), c.offset(24, 8, 24))) {
                 String name = NAMES.get(world.getBlockState(pos).getBlock());
                 if (name != null && world.getBlockState(pos.above()).getCollisionShape(world, pos.above()).isEmpty())
                     found.add(name.charAt(0));
