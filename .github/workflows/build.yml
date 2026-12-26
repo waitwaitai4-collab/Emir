@@ -10,6 +10,7 @@ jobs:
           mkdir -p src/main/java/ru/alphabet src/main/resources/META-INF
           mv *.java src/main/java/ru/alphabet/
           mv mods.toml src/main/resources/META-INF/
+          echo '{"pack":{"description":"Alphabet Blocks","min_format":[94,1],"max_format":94}}' > src/main/resources/pack.mcmeta
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
