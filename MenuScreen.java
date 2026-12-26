@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class MenuScreen extends Screen {
-    private static int rounds = 100, seconds = 7;
+    private static int rounds = 100, seconds = 10;
     private static boolean hint = true;
     private boolean settings;
 
@@ -21,8 +21,8 @@ public class MenuScreen extends Screen {
             button(2, "Остановить игру", () -> send(0));
         } else {
             button(0, "Раундов: " + rounds, () -> { rounds = rounds >= 100 ? 10 : rounds + 10; rebuildWidgets(); });
-            button(1, "Секунд на бег: " + seconds, () -> { seconds = seconds >= 15 ? 3 : seconds + 1; rebuildWidgets(); });
-            button(2, "Название блока в чате: " + (hint ? "да" : "нет"), () -> { hint = !hint; rebuildWidgets(); });
+            button(1, "Секунд на бег: " + seconds, () -> { seconds = seconds >= 30 ? 5 : seconds + 5; rebuildWidgets(); });
+            button(2, "Примеры блоков в чате: " + (hint ? "да" : "нет"), () -> { hint = !hint; rebuildWidgets(); });
             button(3, "Назад", () -> { settings = false; rebuildWidgets(); });
         }
     }
